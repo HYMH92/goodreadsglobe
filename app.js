@@ -41,69 +41,13 @@
     'republic of korea': 'korea'
   };
 
-  const MAJOR_CITIES = [
-    { en: 'Tel Aviv', he: 'תל אביב', lat: 32.0853, lon: 34.7818 },
-    { en: 'Jerusalem', he: 'ירושלים', lat: 31.7683, lon: 35.2137 },
-    { en: 'Cairo', he: 'קהיר', lat: 30.0444, lon: 31.2357 },
-    { en: 'Athens', he: 'אתונה', lat: 37.9838, lon: 23.7275 },
-    { en: 'Istanbul', he: 'איסטנבול', lat: 41.0082, lon: 28.9784 },
-    { en: 'Rome', he: 'רומא', lat: 41.9028, lon: 12.4964 },
-    { en: 'Milan', he: 'מילאנו', lat: 45.4642, lon: 9.19 },
-    { en: 'Madrid', he: 'מדריד', lat: 40.4168, lon: -3.7038 },
-    { en: 'Lisbon', he: 'ליסבון', lat: 38.7223, lon: -9.1393 },
-    { en: 'Paris', he: 'פריז', lat: 48.8566, lon: 2.3522 },
-    { en: 'London', he: 'לונדון', lat: 51.5072, lon: -0.1276 },
-    { en: 'Dublin', he: 'דבלין', lat: 53.3498, lon: -6.2603 },
-    { en: 'Amsterdam', he: 'אמסטרדם', lat: 52.3676, lon: 4.9041 },
-    { en: 'Berlin', he: 'ברלין', lat: 52.52, lon: 13.405 },
-    { en: 'Munich', he: 'מינכן', lat: 48.1351, lon: 11.582 },
-    { en: 'Vienna', he: 'וינה', lat: 48.2082, lon: 16.3738 },
-    { en: 'Prague', he: 'פראג', lat: 50.0755, lon: 14.4378 },
-    { en: 'Warsaw', he: 'ורשה', lat: 52.2297, lon: 21.0122 },
-    { en: 'Budapest', he: 'בודפשט', lat: 47.4979, lon: 19.0402 },
-    { en: 'Bucharest', he: 'בוקרשט', lat: 44.4268, lon: 26.1025 },
-    { en: 'Kyiv', he: 'קייב', lat: 50.4501, lon: 30.5234 },
-    { en: 'Moscow', he: 'מוסקבה', lat: 55.7558, lon: 37.6173 },
-    { en: 'Saint Petersburg', he: 'סנט פטרסבורג', lat: 59.9311, lon: 30.3609 },
-    { en: 'Oslo', he: 'אוסלו', lat: 59.9139, lon: 10.7522 },
-    { en: 'Stockholm', he: 'סטוקהולם', lat: 59.3293, lon: 18.0686 },
-    { en: 'Copenhagen', he: 'קופנהגן', lat: 55.6761, lon: 12.5683 },
-    { en: 'Reykjavik', he: 'רייקיאוויק', lat: 64.1466, lon: -21.9426 },
-    { en: 'Casablanca', he: 'קזבלנקה', lat: 33.5731, lon: -7.5898 },
-    { en: 'Tunis', he: 'תוניס', lat: 36.8065, lon: 10.1815 },
-    { en: 'Algiers', he: 'אלג׳יר', lat: 36.7538, lon: 3.0588 },
-    { en: 'New York', he: 'ניו יורק', lat: 40.7128, lon: -74.006 },
-    { en: 'Boston', he: 'בוסטון', lat: 42.3601, lon: -71.0589 },
-    { en: 'Toronto', he: 'טורונטו', lat: 43.6532, lon: -79.3832 },
-    { en: 'Chicago', he: 'שיקגו', lat: 41.8781, lon: -87.6298 },
-    { en: 'Los Angeles', he: 'לוס אנג׳לס', lat: 34.0522, lon: -118.2437 },
-    { en: 'Mexico City', he: 'מקסיקו סיטי', lat: 19.4326, lon: -99.1332 },
-    { en: 'Bogota', he: 'בוגוטה', lat: 4.711, lon: -74.0721 },
-    { en: 'Lima', he: 'לימה', lat: -12.0464, lon: -77.0428 },
-    { en: 'Rio de Janeiro', he: 'ריו דה ז׳ניירו', lat: -22.9068, lon: -43.1729 },
-    { en: 'Buenos Aires', he: 'בואנוס איירס', lat: -34.6037, lon: -58.3816 },
-    { en: 'Cape Town', he: 'קייפטאון', lat: -33.9249, lon: 18.4241 },
-    { en: 'Nairobi', he: 'ניירובי', lat: -1.2921, lon: 36.8219 },
-    { en: 'Dubai', he: 'דובאי', lat: 25.2048, lon: 55.2708 },
-    { en: 'Tehran', he: 'טהרן', lat: 35.6892, lon: 51.389 },
-    { en: 'Mumbai', he: 'מומבאי', lat: 19.076, lon: 72.8777 },
-    { en: 'New Delhi', he: 'ניו דלהי', lat: 28.6139, lon: 77.209 },
-    { en: 'Bangkok', he: 'בנגקוק', lat: 13.7563, lon: 100.5018 },
-    { en: 'Beijing', he: 'בייג׳ינג', lat: 39.9042, lon: 116.4074 },
-    { en: 'Shanghai', he: 'שנגחאי', lat: 31.2304, lon: 121.4737 },
-    { en: 'Seoul', he: 'סיאול', lat: 37.5665, lon: 126.978 },
-    { en: 'Tokyo', he: 'טוקיו', lat: 35.6762, lon: 139.6503 },
-    { en: 'Sydney', he: 'סידני', lat: -33.8688, lon: 151.2093 },
-    { en: 'Ponta Delgada', he: 'פונטה דלגדה', lat: 37.7412, lon: -25.6756 }
-  ];
-
   const I18N = {
     en: {
       dir: 'ltr',
       toggleLabel: 'עברית',
       pageTitle: 'My Reading Map',
       intro:
-        'A 3D globe of the birthplaces of every author you have read on Goodreads, with a country breakdown and your literary center of gravity.',
+        'A 3D globe of the birthplaces of every author you have read on Goodreads, with a country breakdown and reading stats.',
       dropTitleHtml: 'Drop <bdi>goodreads_library_export.csv</bdi> here',
       dropSub: 'or click to choose a file from your device',
       demoBtn: 'Load demo data',
@@ -137,11 +81,35 @@
       factLine: (books, authors, countries) =>
         `${books} books, ${authors} authors, ${countries} countries`,
       noCoordsInsight: 'No birthplace coordinates were found for the authors in this list.',
-      insightHtml: (countryCount, topCountry, topAuthors, singleCount, city) =>
-        `You have read books by authors from ${countryCount} countries. ` +
-        `The top country is <bdi>${topCountry}</bdi> (${topAuthors} ${topAuthors === 1 ? 'author' : 'authors'}), ` +
-        `and ${singleCount} ${singleCount === 1 ? 'country has' : 'countries have'} a single author. ` +
-        `Your literary center of gravity is near ${city}.`,
+      insightItems: ({
+        countryCount,
+        topCountry,
+        topAuthors,
+        singleCount,
+        top2Pct,
+        secondCountry,
+        otherCountryCount,
+        topAuthor,
+        worldPct
+      }) => {
+        const items = [
+          `You have read books by authors from ${countryCount} countries — <bdi>${topCountry}</bdi> leads with ${topAuthors} ${topAuthors === 1 ? 'author' : 'authors'}, while ${singleCount} ${singleCount === 1 ? 'country has' : 'countries have'} a single author.`
+        ];
+        if (secondCountry) {
+          items.push(
+            `${top2Pct}% of your books were written by authors from just 2 countries (<bdi>${topCountry}</bdi> and <bdi>${secondCountry}</bdi>), while the rest span ${otherCountryCount} other ${otherCountryCount === 1 ? 'country' : 'countries'}.`
+          );
+        }
+        if (topAuthor) {
+          items.push(
+            `Your most-read author is <bdi>${topAuthor.name}</bdi> (${topAuthor.books.length} ${topAuthor.books.length === 1 ? 'book' : 'books'}).`
+          );
+        }
+        items.push(
+          `Your map covers ${worldPct}% of the world's countries (${countryCount} out of ~195).`
+        );
+        return items;
+      },
       booksCount: (n) => `${n} ${n === 1 ? 'book' : 'books'}`,
       unknownCountry: 'Unknown',
       reasonNetwork: 'Network error',
@@ -157,7 +125,7 @@
       toggleLabel: 'English',
       pageTitle: 'מפת הקריאה שלי',
       intro:
-        'גלובוס תלת־ממדי של מקומות הלידה של כל הסופרים והסופרות שקראתם ב־Goodreads, עם פילוח לפי מדינות ומרכז הכובד הספרותי שלכם.',
+        'גלובוס תלת־ממדי של מקומות הלידה של כל הסופרים והסופרות שקראתם ב־Goodreads, עם פילוח לפי מדינות ונתוני קריאה.',
       dropTitleHtml: 'גררו לכאן את קובץ <bdi>goodreads_library_export.csv</bdi>',
       dropSub: 'או לחצו לבחירת קובץ מהמכשיר',
       demoBtn: 'טען נתוני דמו',
@@ -191,11 +159,35 @@
       factLine: (books, authors, countries) =>
         `${books} ספרים, ${authors} סופרים, ${countries} מדינות`,
       noCoordsInsight: 'לא נמצאו קואורדינטות לידה עבור הסופרים שברשימה.',
-      insightHtml: (countryCount, topCountry, topAuthors, singleCount, city) =>
-        `קראת ספרים של סופרים מ־${countryCount} מדינות. ` +
-        `המדינה המובילה היא <bdi>${topCountry}</bdi> (${topAuthors} סופרים), ` +
-        `וב־${singleCount} מדינות יש סופר אחד בלבד. ` +
-        `מרכז הכובד הספרותי שלך הוא ליד ${city}.`,
+      insightItems: ({
+        countryCount,
+        topCountry,
+        topAuthors,
+        singleCount,
+        top2Pct,
+        secondCountry,
+        otherCountryCount,
+        topAuthor,
+        worldPct
+      }) => {
+        const items = [
+          `קראת ספרים של סופרים מ־${countryCount} מדינות — <bdi>${topCountry}</bdi> מובילה עם ${topAuthors} סופרים, וב־${singleCount} מדינות יש סופר אחד בלבד.`
+        ];
+        if (secondCountry) {
+          items.push(
+            `${top2Pct}% מהספרים שלך נכתבו על ידי סופרים משתי מדינות בלבד (<bdi>${topCountry}</bdi> ו־<bdi>${secondCountry}</bdi>), והשאר מתפרסים על פני ${otherCountryCount} מדינות נוספות.`
+          );
+        }
+        if (topAuthor) {
+          items.push(
+            `הסופר/ת שקראת ממנו/ה הכי הרבה ספרים: <bdi>${topAuthor.name}</bdi> (${topAuthor.books.length} ספרים).`
+          );
+        }
+        items.push(
+          `המפה שלך מכסה ${worldPct}% ממדינות העולם (${countryCount} מתוך כ־195).`
+        );
+        return items;
+      },
       booksCount: (n) => `${n} ספרים`,
       unknownCountry: 'לא ידוע',
       reasonNetwork: 'שגיאת רשת',
@@ -247,7 +239,7 @@
   const infoBox = document.getElementById('info-box');
 
   const headingInsight = document.getElementById('heading-insight');
-  const insightText = document.getElementById('insight-text');
+  const insightList = document.getElementById('insight-list');
   const headingCountries = document.getElementById('heading-countries');
   const countryList = document.getElementById('country-list');
   const headingAuthors = document.getElementById('heading-authors');
@@ -423,29 +415,6 @@
 
   function clamp(val, min, max) {
     return Math.min(max, Math.max(min, val));
-  }
-
-  function haversineKm(lat1, lon1, lat2, lon2) {
-    const toRad = (deg) => (deg * Math.PI) / 180;
-    const dLat = toRad(lat2 - lat1);
-    const dLon = toRad(lon2 - lon1);
-    const a =
-      Math.sin(dLat / 2) ** 2 +
-      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-    return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  }
-
-  function findNearestCity(lat, lon) {
-    let best = MAJOR_CITIES[0];
-    let bestDist = Infinity;
-    for (const city of MAJOR_CITIES) {
-      const d = haversineKm(lat, lon, city.lat, city.lon);
-      if (d < bestDist) {
-        bestDist = d;
-        best = city;
-      }
-    }
-    return best[currentLang] || best.en;
   }
 
   // Point-in-polygon for GeoJSON Polygon & MultiPolygon
@@ -1044,24 +1013,42 @@
     retryFailedBtn.hidden = failedAuthors.size === 0;
     showError('', true);
 
+    insightList.innerHTML = '';
     if (resolvedAuthors.length === 0) {
-      insightText.textContent = dict.noCoordsInsight;
+      const li = document.createElement('li');
+      li.className = 'insight-item';
+      li.textContent = dict.noCoordsInsight;
+      insightList.appendChild(li);
     } else {
       const top = countriesSorted[0];
+      const second = countriesSorted[1] || null;
       const singleAuthorCountries = countriesSorted.filter((c) => c.authors === 1).length;
-      const meanLat =
-        resolvedAuthors.reduce((sum, a) => sum + a.lat, 0) / resolvedAuthors.length;
-      const meanLon =
-        resolvedAuthors.reduce((sum, a) => sum + a.lon, 0) / resolvedAuthors.length;
-      const nearestCity = findNearestCity(meanLat, meanLon);
+      const resolvedBooks = resolvedAuthors.reduce((sum, a) => sum + a.books.length, 0) || 1;
+      const top2Books = top.books + (second ? second.books : 0);
+      const top2Pct = Math.round((top2Books / resolvedBooks) * 100);
+      const worldPct = Math.max(1, Math.round((countriesSorted.length / 195) * 100));
+      const topAuthor = [...currentEntries].sort(
+        (a, b) => b.books.length - a.books.length
+      )[0] || null;
 
-      insightText.innerHTML = dict.insightHtml(
-        countriesSorted.length,
-        top.country,
-        top.authors,
-        singleAuthorCountries,
-        nearestCity
-      );
+      const items = dict.insightItems({
+        countryCount: countriesSorted.length,
+        topCountry: top.country,
+        topAuthors: top.authors,
+        singleCount: singleAuthorCountries,
+        top2Pct,
+        secondCountry: second ? second.country : null,
+        otherCountryCount: Math.max(0, countriesSorted.length - 2),
+        topAuthor,
+        worldPct
+      });
+
+      for (const html of items) {
+        const li = document.createElement('li');
+        li.className = 'insight-item';
+        li.innerHTML = html;
+        insightList.appendChild(li);
+      }
     }
 
     countryList.innerHTML = '';

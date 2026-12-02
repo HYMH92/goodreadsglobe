@@ -377,8 +377,40 @@ ul {
 }
 
 /* Insight */
-.insight-text {
+.insight-list {
+  list-style: none;
+  padding: 0;
+}
+
+.insight-item {
+  position: relative;
+  padding: 10px 0 10px 18px;
+  border-bottom: 1px solid var(--hairline);
   color: var(--ink);
+}
+
+html[dir="rtl"] .insight-item {
+  padding: 10px 18px 10px 0;
+}
+
+.insight-item:last-child {
+  border-bottom: none;
+}
+
+.insight-item::before {
+  content: "";
+  position: absolute;
+  top: 19px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+html[dir="rtl"] .insight-item::before {
+  left: auto;
+  right: 0;
 }
 
 /* Ranked Lists */
