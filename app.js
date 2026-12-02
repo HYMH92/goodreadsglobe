@@ -239,7 +239,8 @@
   const infoBox = document.getElementById('info-box');
 
   const headingInsight = document.getElementById('heading-insight');
-  const insightList = document.getElementById('insight-list');
+  const insightList =
+    document.getElementById('insight-list') || document.getElementById('insight-text');
   const headingCountries = document.getElementById('heading-countries');
   const countryList = document.getElementById('country-list');
   const headingAuthors = document.getElementById('heading-authors');
@@ -1231,8 +1232,14 @@
     isDemoMode = demo;
     showError('', false);
     setView('progress');
-    await resolveAuthors(entries);
-    renderResults();
+    try {
+      await resolveAuthors(entries);
+      renderResults();
+    } catch (err) {
+      console.error(err);
+      setView('upload');
+      showError(t().errInvalidCsv, false);
+    }
   }
 
   function handleCsvFile(file) {
