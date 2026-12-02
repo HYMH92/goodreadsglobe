@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Reading Map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600&family=Noto+Sans+Hebrew:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <div class="header-top">
+        <h1 id="page-title" class="page-title">My Reading Map</h1>
+        <button id="lang-toggle-btn" type="button" class="btn lang-btn" aria-label="Switch language">עברית</button>
+      </div>
+      <p id="fact-line" class="fact-line" hidden></p>
+      <p id="intro-text" class="intro">
+        A 3D globe of the birthplaces of every author you have read on Goodreads, with a country breakdown and your literary center of gravity.
+      </p>
+    </header>
+
+    <section id="upload-section" class="upload-section" aria-label="Upload Goodreads CSV">
+      <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Choose or drop goodreads_library_export.csv">
+        <p id="drop-zone-title" class="drop-zone-title">Drop <bdi>goodreads_library_export.csv</bdi> here</p>
+        <p id="drop-zone-sub" class="drop-zone-sub">or click to choose a file from your device</p>
+        <input id="csv-input" type="file" accept=".csv,text/csv" hidden>
+      </div>
+
+      <div class="upload-actions">
+        <button id="demo-btn" type="button" class="btn btn-primary">Load demo data</button>
+        <button id="clear-cache-btn" type="button" class="btn">Clear cache</button>
+      </div>
+
+      <p id="export-guide" class="export-guide"></p>
+
+      <p id="privacy-note" class="privacy-note">
+        Your CSV file and book titles stay in your browser. To find birthplaces, only author names are sent to Wikipedia/Wikidata.
+      </p>
+
+      <p id="error-line" class="error-line" role="alert" hidden></p>
+    </section>
+
+    <section id="progress-section" class="progress-section" hidden aria-live="polite">
+      <div class="progress-header">
+        <span id="progress-label">Resolving authors… 0/0</span>
+        <span id="progress-pct" class="tabular-nums">0%</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <div id="results-section" class="results-section" hidden>
+      <div class="results-toolbar">
+        <button id="new-file-btn" type="button" class="btn">Upload another file</button>
+        <button id="retry-failed-btn" type="button" class="btn" hidden>Retry failed</button>
+        <button id="clear-cache-results-btn" type="button" class="btn">Clear cache</button>
+      </div>
+      <p id="results-error-line" class="error-line" role="alert" hidden></p>
+
+      <aside id="sample-callout" class="sample-callout" hidden>
+        <p id="sample-callout-title" class="sample-callout-title">Showing demo data</p>
+        <p id="sample-callout-body" class="sample-callout-body">
+          These 8 sample authors were just fetched live from Wikidata and Wikipedia. To map your own library, click “Upload another file”.
+        </p>
+      </aside>
+
+      <section class="group globe-group" aria-labelledby="globe-group-label">
+        <p id="globe-group-label" class="group-label">Birthplace map</p>
+        <div id="globe-wrapper" class="globe-wrapper">
+          <div id="globe-loading" class="globe-loading">Loading…</div>
+          <div id="globe-container" class="globe-container"></div>
+        </div>
+        <div class="globe-controls">
+          <button id="spin-toggle-btn" type="button" class="btn">Stop spinning</button>
+        </div>
+        <div id="info-box" class="info-box" aria-live="polite">
+          <p class="info-empty">Click a pin to view an author.</p>
+        </div>
+      </section>
+
+      <section class="group" aria-labelledby="heading-insight">
+        <h2 id="heading-insight" class="group-heading">What we see here</h2>
+        <p id="insight-text" class="insight-text"></p>
+      </section>
+
+      <section class="group" aria-labelledby="heading-countries">
+        <h2 id="heading-countries" class="group-heading">By country</h2>
+        <ol id="country-list" class="ranked-list"></ol>
+      </section>
+
+      <section class="group" aria-labelledby="heading-authors">
+        <h2 id="heading-authors" class="group-heading">All authors</h2>
+        <ol id="author-list" class="ranked-list"></ol>
+      </section>
+
+      <section id="unknown-section" class="group" aria-labelledby="heading-unknown" hidden>
+        <h2 id="heading-unknown" class="group-heading">Location unknown</h2>
+        <ol id="unknown-list" class="ranked-list"></ol>
+      </section>
+
+      <footer id="closing-line" class="closing-line">
+        Sources: reading data from your local CSV file (kept in your browser); birthplaces and summaries from Wikidata and Wikipedia; country borders from Natural Earth.
+      </footer>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://unpkg.com/globe.gl@2.35.1/dist/globe.gl.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
